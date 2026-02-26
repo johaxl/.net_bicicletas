@@ -1,0 +1,55 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="appBicicletas.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Mi aplicación ASP.NET</title>
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+</head>
+<body>
+    <form runat="server">   
+        <asp:ContentPlaceHolder ID="NavbarContent" runat="server">
+            <nav class="navbar navbar-expand-sm" style="background-color: #63A76C;">
+                <div class="container">
+                    <a class="navbar-brand" runat="server" href="~/">BIKE ADVENTURE</a>
+                    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-expanded="false">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                        <ul class="navbar-nav flex-grow-1">
+                            <li class="nav-item"><a class="nav-link" id="linkInicio" runat="server" href="~/">Inicio</a></li>
+                            <li class="nav-item"><a class="nav-link" id="linkVerModelos" runat="server" href="~/verbicletas">Ver modelos</a></li>
+                            <li class="nav-item"><a class="nav-link" id="linkPromociones" runat="server" href="~/promociones">Promociones</a></li>
+                            <li class="nav-item"><a class="nav-link" id="linkVerBicicletas" runat="server" href="~/crearBicicletas">Ver bicicletas</a></li>
+                            <li class="nav-item"><a class="nav-link" id="linkVerClientes" runat="server" href="~/verClientes">Ver clientes</a></li>
+                            <li class="nav-item"><a class="nav-link" id="linkRealizarReserva" runat="server" href="~/realizarReserva">Realizar reserva</a></li>
+                            <li class="nav-item"><a class="nav-link" id="linkVerReservas" runat="server" href="~/verReservas">Ver reservas</a></li>
+                            <li class="nav-item"><a class="nav-link" id="linkIniciarSesion" runat="server" href="~/iniciarSesion">Iniciar sesión</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </asp:ContentPlaceHolder>
+
+        <div class="container body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+            <hr />
+            <footer>
+                <p>&copy; <%: DateTime.Now.Year %> Diseñado por Álvarez Justin - Lozada Johan | Sexto Sistemas</p>
+            </footer>
+        </div>
+    </form>
+</body>
+</html>
+
+<script type="text/javascript">
+    function cerrarSesion() {
+        if (confirm("¿Estás seguro de que deseas cerrar sesión?")) {
+            window.location.href = "cerrarSesion.aspx"; // Redirige para cerrar sesión
+        }
+    }
+</script>
